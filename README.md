@@ -9,6 +9,11 @@ secondary display. The AKP02 officially ships with Windows-only
 software; this project is the result of reverse engineering its USB HID
 protocol so the panel can be driven natively from Linux.
 
+Looking for something that just puts system stats on the display out of
+the box? That's [akp02d](https://github.com/deonspengler/akp02d), a
+daemon built on this library. This repo is the underlying library --
+use it if you want to write your own thing for the panel.
+
 Confirmed on real hardware: full-screen frames, partial (region)
 updates including correct color rendering, brightness, screen on/off,
 clear, firmware version query, splash-screen orientation, and sustained
