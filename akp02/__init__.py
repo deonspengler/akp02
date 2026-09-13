@@ -158,18 +158,15 @@ class AKP02:
 
     HID_REPORT_SIZE = 1024  # EP1 OUT wMaxPacketSize from the device descriptor
     INPUT_REPORT_SIZE = 512  # EP2 IN wMaxPacketSize
-    JPEG_QUALITY = 85  # default; override per instance via __init__
+    JPEG_QUALITY = 80  # default; override per instance via __init__
     JPEG_QUALITY_MIN = 1
     # Pillow advises <= 95; above it, size grows for almost no visual gain.
     JPEG_QUALITY_MAX = 95
     # Chroma subsampling. -1 leaves the choice to libjpeg, which picks
     # 4:2:0 at these qualities. 0 (4:4:4) is worth setting for small
     # colored text, which 4:2:0 visibly smears: measured on text-on-dark
-    # content, roughly a third of the error for a third more bytes. Not
-    # confirmed against the panel's own JPEG decoder, so try it on
-    # hardware first. Pillow accepts out-of-range ints silently, hence
-    # the explicit set.
-    JPEG_SUBSAMPLING = -1
+    # content, roughly a third of the error for a third more bytes.
+    JPEG_SUBSAMPLING = 0
     JPEG_SUBSAMPLING_VALUES = (-1, 0, 1, 2)  # -1 auto, 4:4:4, 4:2:2, 4:2:0
     BRIGHTNESS_MIN = 0  # range of the LIG command's parameter byte
     BRIGHTNESS_MAX = 100
