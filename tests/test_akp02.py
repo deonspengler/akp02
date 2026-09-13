@@ -1226,17 +1226,19 @@ class TestImageHandling:
         assert sizes[0] < sizes[1], \
             "jpeg_subsampling is not reaching the encoder"
 
-    def test_default_subsampling_leaves_the_payload_byte_identical(
+    def test_default_subsampling_matches_explicit_444(
             self, panel, fake_dev):
-        # The knob is opt-in: the default must be exactly what Pillow
-        # would have produced before it existed, or every frame this
-        # library has ever sent silently changes.
+        # The default pins 4:4:4 instead of leaving the choice to
+        # libjpeg (which would pick 4:2:0 at these qualities), so the
+        # payload must be exactly what an explicit 4:4:4 save produces --
+        # the encoding the hardware measurements were taken with.
         img = _asymmetric_scene((1920, 462))
         panel.show(img)
         _, sent = payload_of(fake_dev.writes[:-1])
         buf = io.BytesIO()
         img.transpose(Image.Transpose.ROTATE_270).save(
-            buf, format="JPEG", quality=AKP02.JPEG_QUALITY)
+            buf, format="JPEG", quality=AKP02.JPEG_QUALITY,
+            subsampling=AKP02.JPEG_SUBSAMPLING)
         assert sent == buf.getvalue()
 
     def test_source_image_is_not_mutated(self, panel):
