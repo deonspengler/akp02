@@ -36,7 +36,7 @@ __all__ = ["AKP02", "DeviceNotFoundError", "Orientation"]
 
 # Single source of truth: pyproject declares `dynamic = ["version"]`, so
 # hatchling reads this line at build time.
-__version__ = "1.3.0"
+__version__ = "2.0.0"
 
 
 class Orientation(IntEnum):
