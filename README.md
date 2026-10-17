@@ -207,8 +207,8 @@ context manager runs for you.
 
 `clock.py` renders its text with Liberation Mono (`ttf-liberation` on Arch,
 `fonts-liberation` on Debian/Ubuntu) and falls back to Pillow's built-in font
-if that isn't installed. Both image assets were generated with ComfyUI for
-this repository and are covered by its license -- reuse them freely.
+if that isn't installed. Both image assets were made for this repository
+and are covered by its license -- reuse them freely.
 
 For a full application built on the library rather than a demo of it, see
 [akp02d](https://github.com/deonspengler/akp02d): a stats panel daemon that
@@ -345,6 +345,13 @@ rotate host frames, which is why the library rotates them itself.
 hidapi note: `write()` needs a leading `0x00` report-ID placeholder per
 report; the kernel strips it before the wire (captures show no
 report-ID byte on the wire itself).
+
+## Use of AI
+
+AI was used to generate the example images (with ComfyUI) and to assist
+with some of the code. Any code written by AI was checked and reviewed
+by a human, and the protocol findings in this README were measured on
+real hardware.
 
 ## License
 
